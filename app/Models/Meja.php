@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Meja extends Model
 {
@@ -16,20 +17,12 @@ class Meja extends Model
         'aktif',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'aktif' => 'boolean',
-        ];
-    }
+    protected $casts = [
+        'aktif' => 'boolean',
+    ];
 
-    public function cabang()
+    public function cabang(): BelongsTo
     {
         return $this->belongsTo(Cabang::class, 'cabang_id');
-    }
-
-    public function pesanan()
-    {
-        return $this->hasMany(Pesanan::class, 'meja_id');
     }
 }

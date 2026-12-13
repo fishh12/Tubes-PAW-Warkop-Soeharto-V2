@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
+    use HasFactory, Notifiable;
+
     protected $table = 'users';
 
     protected $fillable = [
@@ -19,53 +24,21 @@ class User extends Authenticatable
 
     protected $hidden = [
         'password',
+        'remember_token',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'password' => 'hashed',
-            'aktif' => 'boolean',
-        ];
-    }
+    protected $casts = [
+        'aktif' => 'boolean',
+        'password' => 'hashed',
+    ];
 
-    public function cabang()
+    public function cabang(): BelongsTo
     {
         return $this->belongsTo(Cabang::class, 'cabang_id');
     }
 
-    public function pesananKasir()
+    public function isRole(string ...$roles): bool
     {
-        return $this->hasMany(Pesanan::class, 'kasir_id');
-    }
-
-    public function pembayaran()
-    {
-        return $this->hasMany(Pembayaran::class, 'kasir_id');
-    }
-
-    public function tiketDapur()
-    {
-        return $this->hasMany(TiketDapur::class, 'ditangani_oleh');
-    }
-
-    public function panggilanAntrean()
-    {
-        return $this->hasMany(PanggilanAntrean::class, 'dipanggil_oleh');
-    }
-
-    public function shiftKasir()
-    {
-        return $this->hasMany(ShiftKasir::class, 'kasir_id');
-    }
-
-    public function mutasiStok()
-    {
-        return $this->hasMany(MutasiStok::class, 'dicatat_oleh');
-    }
-
-    public function logAktivitas()
-    {
-        return $this->hasMany(LogAktivitas::class, 'user_id');
+        return in_array($this->role, $roles, true);
     }
 }
