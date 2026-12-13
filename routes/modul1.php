@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Owner\UserController;
 use App\Http\Controllers\Owner\CabangController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Owner\DashboardController;
@@ -27,4 +28,5 @@ Route::prefix('owner')
     ->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::resource('cabang', CabangController::class)->except(['show']);
+        Route::resource('users', UserController::class)->except(['show']);
     });
