@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Owner\KategoriMenuController;
 use App\Http\Controllers\Owner\MejaController;
 use App\Http\Controllers\Owner\UserController;
 use App\Http\Controllers\Owner\CabangController;
@@ -32,4 +33,5 @@ Route::prefix('owner')
         Route::resource('users', UserController::class)->except(['show']);
         Route::get('meja/cetak-qr', [MejaController::class, 'printQr'])->name('meja.print-qr');
         Route::resource('meja', MejaController::class)->except(['show']);
+        Route::resource('kategori', KategoriMenuController::class)->except(['show']);
     });
