@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Owner\CabangController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Owner\DashboardController;
 use Illuminate\Support\Facades\Route;
@@ -25,6 +26,5 @@ Route::prefix('owner')
     ->middleware(['auth', 'role:owner'])
     ->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
-        // Route CRUD Modul 1 (Cabang, Users, Meja, Kategori Menu, Menu) ditambahkan di Batch 2
+        Route::resource('cabang', CabangController::class)->except(['show']);
     });
