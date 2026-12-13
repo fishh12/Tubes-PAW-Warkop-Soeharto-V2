@@ -11,23 +11,19 @@ class RoleMiddleware
 {
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        if (!Auth::check()) {
-            return redirect()->route('login');
-        }
+        $user = $request->user();
 
-        $user = Auth::user();
-
-        if (!$user->aktif) {
+        if (! $user || ! $user->aktif) {
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return redirect()->route('login')->withErrors([
-                'username' => 'Akun Anda dinonaktifkan oleh Owner.',
-            ]);
+            return redirect()
+                ->route('login')
+                ->withErrors(['username' => 'Sesi berakhir atau akun sedang dinonaktifkan.']);
         }
 
-        if (!in_array($user->role, $roles, true)) {
+        if (! empty($roles) && ! in_array($user->role, $roles, true)) {
             abort(403, 'Anda tidak memiliki hak akses ke halaman ini.');
         }
 
