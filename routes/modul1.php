@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Owner\MenuController;
 use App\Http\Controllers\Owner\KategoriMenuController;
 use App\Http\Controllers\Owner\MejaController;
 use App\Http\Controllers\Owner\UserController;
@@ -34,4 +35,6 @@ Route::prefix('owner')
         Route::get('meja/cetak-qr', [MejaController::class, 'printQr'])->name('meja.print-qr');
         Route::resource('meja', MejaController::class)->except(['show']);
         Route::resource('kategori', KategoriMenuController::class)->except(['show']);
+        Route::patch('menu/{menu}/toggle-tersedia', [MenuController::class, 'toggleTersedia'])->name('menu.toggle-tersedia');
+        Route::resource('menu', MenuController::class)->except(['show']);
     });
