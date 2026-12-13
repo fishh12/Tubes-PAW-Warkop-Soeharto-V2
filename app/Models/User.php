@@ -2,31 +2,70 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    protected $table = 'users';
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    protected $fillable = [
+        'cabang_id',
+        'nama',
+        'username',
+        'password',
+        'role',
+        'aktif',
+    ];
+
+    protected $hidden = [
+        'password',
+    ];
+
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'aktif' => 'boolean',
         ];
+    }
+
+    public function cabang()
+    {
+        return $this->belongsTo(Cabang::class, 'cabang_id');
+    }
+
+    public function pesananKasir()
+    {
+        return $this->hasMany(Pesanan::class, 'kasir_id');
+    }
+
+    public function pembayaran()
+    {
+        return $this->hasMany(Pembayaran::class, 'kasir_id');
+    }
+
+    public function tiketDapur()
+    {
+        return $this->hasMany(TiketDapur::class, 'ditangani_oleh');
+    }
+
+    public function panggilanAntrean()
+    {
+        return $this->hasMany(PanggilanAntrean::class, 'dipanggil_oleh');
+    }
+
+    public function shiftKasir()
+    {
+        return $this->hasMany(ShiftKasir::class, 'kasir_id');
+    }
+
+    public function mutasiStok()
+    {
+        return $this->hasMany(MutasiStok::class, 'dicatat_oleh');
+    }
+
+    public function logAktivitas()
+    {
+        return $this->hasMany(LogAktivitas::class, 'user_id');
     }
 }
