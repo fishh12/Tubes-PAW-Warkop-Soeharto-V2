@@ -1,132 +1,41 @@
 /* ==========================================================================
-   WARKOP SOEHARTO — MODUL 1: LOGIN, OWNER DASHBOARD & MASTER ADMIN
-   Kanvas #F7F4EC | Kartu #FFFFFF | Marun #8C1D18 | Hijau #1E5631
+   WARKOP SOEHARTO — MODUL 1: AUTH, OWNER DASHBOARD & MASTER ADMIN
+   Sesuai Figma: Sidebar Putih + Kanvas #F7F4EC + Hijau #1E5631 + Marun #8C1D18
    ========================================================================== */
 
-:root {
-    --ws-cream: #F7F4EC;
-    --ws-cream-soft: #EFECE3;
-    --ws-white: #FFFFFF;
-    --ws-maroon: #8C1D18;
-    --ws-maroon-dark: #6E1612;
-    --ws-maroon-soft: #F9EBEB;
-    --ws-green: #1E5631;
-    --ws-green-dark: #164225;
-    --ws-sage: #E3EDE5;
-    --ws-sage-border: #76A382;
-    --ws-warn-bg: #FDF6E7;
-    --ws-warn-border: #D4B475;
-    --ws-warn-ink: #8A5A00;
-    --ws-ink: #1F2421;
-    --ws-muted: #6C726E;
-    --ws-border: #DDD7C9;
-}
-
-.admin-app,
-.auth-page {
+body.auth-page,
+body.admin-app {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--ws-cream);
-    color: var(--ws-ink);
+    padding: 0;
+    font-family: var(--ws-font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+    background-color: var(--ws-cream-canvas, #F7F4EC);
+    color: var(--ws-ink, #1F2421);
     line-height: 1.45;
     -webkit-font-smoothing: antialiased;
 }
 
-.admin-app *,
-.admin-app *::before,
-.admin-app *::after,
 .auth-page *,
 .auth-page *::before,
-.auth-page *::after {
+.auth-page *::after,
+.admin-app *,
+.admin-app *::before,
+.admin-app *::after {
     box-sizing: border-box;
 }
 
 /* ==========================================================================
-   1. HALAMAN LOGIN & STANDBY (.auth-page)
+   1. SHELL ADMIN — SIDEBAR KIRI PUTIH + KONTEN KREM
    ========================================================================== */
-.auth-page {
-    min-height: 100dvh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.auth-card {
-    width: 100%;
-    max-width: 420px;
-    background-color: var(--ws-white);
-    border: 1px solid var(--ws-border);
-    border-top: 5px solid var(--ws-maroon);
-    border-radius: 18px;
-    padding: 28px 24px;
-}
-
-.auth-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.auth-brand__mark {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background-color: var(--ws-maroon);
-    color: #FFFFFF;
-    font-size: 18px;
-    font-weight: 900;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.auth-brand__title {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 900;
-    color: var(--ws-maroon);
-    line-height: 1.15;
-}
-
-.auth-brand__sub {
-    margin: 2px 0 0;
-    font-size: 12.5px;
-    color: var(--ws-muted);
-}
-
-.auth-check {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--ws-muted);
-    margin: 2px 0 16px;
-    cursor: pointer;
-}
-
-.auth-foot {
-    margin: 16px 0 0;
-    text-align: center;
-    font-size: 12px;
-    color: var(--ws-muted);
-}
-
-/* ==========================================================================
-   2. SHELL DASHBOARD & SIDEBAR (.admin-app)
-   ========================================================================== */
-.admin-shell {
+.admin-app .ws-shell {
     min-height: 100dvh;
     display: grid;
-    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-columns: 224px minmax(0, 1fr);
 }
 
-.admin-sidebar {
-    background-color: var(--ws-maroon);
-    color: #FFFFFF;
-    padding: 20px 16px;
+.admin-app .ws-sidebar {
+    background-color: var(--ws-white, #FFFFFF);
+    border-right: 1px solid var(--ws-border, #DDD7C9);
+    padding: 18px 14px 16px;
     display: flex;
     flex-direction: column;
     position: sticky;
@@ -136,298 +45,696 @@
     z-index: 40;
 }
 
-.admin-sidebar__brand {
+.admin-app .ws-sidebar__brand {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding-bottom: 16px;
-    margin-bottom: 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    gap: 9px;
+    padding: 2px 6px 18px;
+    text-decoration: none;
 }
 
-.admin-sidebar__logo {
-    width: 34px;
-    height: 34px;
+.admin-app .ws-brand-badge {
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
-    background-color: var(--ws-cream);
-    color: var(--ws-maroon);
+    background-color: var(--ws-maroon, #8C1D18);
+    color: #FFFFFF;
+    font-size: 13px;
     font-weight: 900;
-    font-size: 15px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
 }
 
-.admin-sidebar__name {
-    font-size: 15px;
+.admin-app .ws-brand-name {
+    font-size: 14.5px;
     font-weight: 900;
+    color: var(--ws-maroon, #8C1D18);
     line-height: 1.15;
 }
 
-.admin-sidebar__tag {
-    font-size: 11px;
-    color: #F1DCD9;
-}
-
-.admin-nav-label {
-    margin: 12px 10px 6px;
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.65);
-}
-
-.admin-nav {
+.admin-app .ws-sidebar__nav {
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
-.admin-nav__link {
+.admin-app .ws-sidebar__link {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4A4340;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-app .ws-sidebar__link:hover {
+    background-color: var(--ws-cream-canvas, #F7F4EC);
+    color: var(--ws-maroon, #8C1D18);
+}
+
+.admin-app .ws-sidebar__link.is-active {
+    background-color: var(--ws-sage, #E3EDE5);
+    color: var(--ws-green, #1E5631);
+    font-weight: 800;
+}
+
+.admin-app .ws-sidebar__footer {
+    margin-top: auto;
+    padding-top: 14px;
+}
+
+.admin-app .ws-profile-card {
+    background-color: var(--ws-cream-canvas, #F7F4EC);
+    border: 1px solid #E6E0D2;
+    border-radius: 12px;
+    padding: 10px;
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    color: #F7F4EC;
-    text-decoration: none;
-    font-size: 13.5px;
-    font-weight: 600;
-    transition: background-color 0.15s ease;
+    margin-bottom: 8px;
 }
 
-.admin-nav__link:hover {
-    background-color: rgba(255, 255, 255, 0.12);
+.admin-app .ws-profile-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--ws-green, #1E5631);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
-.admin-nav__link.is-active {
-    background-color: var(--ws-cream);
-    color: var(--ws-maroon);
+.admin-app .ws-profile-meta {
+    min-width: 0;
+}
+
+.admin-app .ws-profile-name {
+    font-size: 12.5px;
     font-weight: 800;
+    color: var(--ws-ink, #1F2421);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.admin-sidebar__footer {
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.admin-user-box {
-    margin-bottom: 10px;
-}
-
-.admin-user-box__name {
-    font-size: 13.5px;
-    font-weight: 800;
-}
-
-.admin-user-box__role {
-    font-size: 11.5px;
-    color: #F1DCD9;
+.admin-app .ws-profile-role {
+    font-size: 11px;
+    color: var(--ws-muted, #6C726E);
     text-transform: capitalize;
 }
 
-.admin-logout-btn {
+.admin-app .ws-logout-btn {
     width: 100%;
-    padding: 9px 12px;
-    border-radius: 10px;
-    background-color: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    color: #FFFFFF;
+    padding: 7px 10px;
+    border-radius: 9px;
+    background-color: var(--ws-white, #FFFFFF);
+    border: 1px solid #E5B8B5;
+    color: var(--ws-maroon, #8C1D18);
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
 }
 
-.admin-logout-btn:hover {
-    background-color: rgba(255, 255, 255, 0.22);
+.admin-app .ws-logout-btn:hover {
+    background-color: var(--ws-maroon-soft, #F9EBEB);
 }
 
-.admin-backdrop {
+.admin-app .ws-backdrop {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(31, 36, 33, 0.45);
+    background-color: rgba(31, 36, 33, 0.45);
     z-index: 35;
 }
 
-.admin-content {
+/* ==========================================================================
+   2. AREA KONTEN KANAN & HEADER AKSI
+   ========================================================================== */
+.admin-app .ws-main {
     min-width: 0;
     padding: 22px 26px 40px;
+    position: relative;
 }
 
-.admin-topbar {
+.admin-app .ws-topbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding-bottom: 16px;
-    margin-bottom: 20px;
-    border-bottom: 1px solid var(--ws-border);
+    margin-bottom: 18px;
 }
 
-.admin-topbar__left {
+.admin-app .ws-topbar__left {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
-.admin-menu-toggle {
+.admin-app .ws-menu-toggle {
     display: none;
-    padding: 7px 11px;
-    border-radius: 10px;
-    background-color: var(--ws-white);
-    border: 1px solid var(--ws-border);
-    color: var(--ws-maroon);
+    padding: 6px 10px;
+    border-radius: 9px;
+    background-color: var(--ws-white, #FFFFFF);
+    border: 1px solid var(--ws-border, #DDD7C9);
+    color: var(--ws-maroon, #8C1D18);
     font-size: 16px;
     font-weight: 800;
     cursor: pointer;
 }
 
-.admin-title {
+.admin-app .admin-title {
     margin: 0;
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 900;
-    color: var(--ws-maroon);
+    color: var(--ws-maroon, #8C1D18);
     line-height: 1.15;
+    letter-spacing: -0.2px;
 }
 
-.admin-subtitle {
+.admin-app .admin-subtitle {
     margin: 3px 0 0;
-    font-size: 13px;
-    color: var(--ws-muted);
+    font-size: 12.5px;
+    color: var(--ws-muted, #6C726E);
 }
 
-.admin-topbar__actions {
+.admin-app .ws-topbar__actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
 }
 
-/* ==========================================================================
-   3. KARTU STATISTIK, TABEL, FORM, BADGE & TOMBOL
-   ========================================================================== */
-.stat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-    gap: 14px;
-    margin-bottom: 20px;
+.admin-app .ws-pill-filter {
+    padding: 7px 14px;
+    border-radius: 9px;
+    background-color: #FAF0E6;
+    border: 1px solid #DCC5B8;
+    color: var(--ws-maroon, #8C1D18);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
 }
 
-.stat-card {
-    background-color: var(--ws-white);
-    border: 1px solid var(--ws-border);
-    border-left: 4px solid var(--ws-green);
+.admin-app .ws-btn-outline-green {
+    padding: 7px 14px;
+    border-radius: 9px;
+    background-color: var(--ws-white, #FFFFFF);
+    border: 1.5px solid var(--ws-green, #1E5631);
+    color: var(--ws-green, #1E5631);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-app .ws-btn-outline-green:hover {
+    background-color: var(--ws-sage, #E3EDE5);
+}
+
+.admin-app .ws-btn-solid-green {
+    padding: 8px 15px;
+    border-radius: 9px;
+    background-color: var(--ws-green, #1E5631);
+    border: 1px solid var(--ws-green, #1E5631);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-app .ws-btn-solid-green:hover {
+    background-color: var(--ws-green-hover, #164225);
+}
+
+.admin-app .ws-btn-outline-maroon {
+    padding: 8px 15px;
+    border-radius: 9px;
+    background-color: var(--ws-white, #FFFFFF);
+    border: 1.5px solid var(--ws-maroon, #8C1D18);
+    color: var(--ws-maroon, #8C1D18);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-app .ws-btn-outline-maroon:hover {
+    background-color: var(--ws-maroon-soft, #F9EBEB);
+}
+
+/* Floating Green Toast Pill (Frame 5 Figma) */
+.admin-app .ws-toast {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 90;
+    background-color: var(--ws-green, #1E5631);
+    color: #FFFFFF;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(30, 86, 49, 0.25);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-app .ws-toast__close {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* ==========================================================================
+   3. KARTU KPI (KARTU 1 SOLID HIJAU, KARTU 2–4 PUTIH ANGKA MARUN)
+   ========================================================================== */
+.admin-app .ws-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.admin-app .ws-kpi {
+    background-color: var(--ws-white, #FFFFFF);
+    border: 1px solid var(--ws-border, #DDD7C9);
+    border-radius: 14px;
+    padding: 15px 16px;
+}
+
+.admin-app .ws-kpi__label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ws-muted, #6C726E);
+}
+
+.admin-app .ws-kpi__val {
+    margin: 5px 0 8px;
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--ws-maroon, #8C1D18);
+    line-height: 1.1;
+    letter-spacing: -0.3px;
+}
+
+.admin-app .ws-kpi__foot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    color: var(--ws-muted, #6C726E);
+}
+
+.admin-app .ws-kpi__pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.admin-app .ws-kpi__pill--up {
+    background-color: var(--ws-sage, #E3EDE5);
+    color: var(--ws-green, #1E5631);
+}
+
+.admin-app .ws-kpi__pill--down {
+    background-color: var(--ws-maroon-soft, #F9EBEB);
+    color: var(--ws-maroon, #8C1D18);
+}
+
+/* Kartu Pertama Featured Hijau Tua */
+.admin-app .ws-kpi--featured {
+    background-color: var(--ws-green, #1E5631);
+    border-color: var(--ws-green, #1E5631);
+    color: #FFFFFF;
+}
+
+.admin-app .ws-kpi--featured .ws-kpi__label {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.admin-app .ws-kpi--featured .ws-kpi__val {
+    color: #FFFFFF;
+}
+
+.admin-app .ws-kpi--featured .ws-kpi__foot {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.admin-app .ws-kpi--featured .ws-kpi__pill {
+    background-color: rgba(255, 255, 255, 0.92);
+    color: var(--ws-green, #1E5631);
+}
+
+/* ==========================================================================
+   4. GRID TENGAH: GRAFIK BATANG & DAFTAR BERNOMOR
+   ========================================================================== */
+.admin-app .ws-mid-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.admin-app .ws-panel {
+    background-color: var(--ws-white, #FFFFFF);
+    border: 1px solid var(--ws-border, #DDD7C9);
     border-radius: 14px;
     padding: 16px 18px;
 }
 
-.stat-card--maroon {
-    border-left-color: var(--ws-maroon);
-}
-
-.stat-card__label {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--ws-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-}
-
-.stat-card__val {
-    margin-top: 6px;
-    font-size: 28px;
+.admin-app .ws-panel__title {
+    margin: 0 0 12px;
+    font-size: 14.5px;
     font-weight: 900;
-    color: var(--ws-ink);
-    line-height: 1.1;
+    color: var(--ws-maroon, #8C1D18);
 }
 
-.stat-card__meta {
-    margin-top: 4px;
-    font-size: 12px;
-    color: var(--ws-green);
+.admin-app .ws-chart-box {
+    background-color: #FAF8F2;
+    border-radius: 10px;
+    padding: 20px 18px 12px;
+    min-height: 158px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 12px;
+}
+
+.admin-app .ws-bar-col {
+    flex: 1;
+    max-width: 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    height: 124px;
+}
+
+.admin-app .ws-bar {
+    width: 100%;
+    min-height: 12px;
+    border-radius: 5px 5px 0 0;
+    background-color: #DCE7DE;
+    transition: height 0.25s ease;
+}
+
+.admin-app .ws-bar--peak {
+    background-color: var(--ws-green, #1E5631);
+}
+
+.admin-app .ws-bar-label {
+    font-size: 10.5px;
     font-weight: 600;
+    color: var(--ws-muted, #6C726E);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
 }
 
-.admin-card {
-    background-color: var(--ws-white);
-    border: 1px solid var(--ws-border);
-    border-radius: 16px;
-    padding: 18px 20px;
-    margin-bottom: 18px;
+.admin-app .ws-chart-note {
+    margin: 8px 0 0;
+    font-size: 10.5px;
+    color: var(--ws-muted, #6C726E);
 }
 
-.admin-card__head {
+.admin-app .ws-rank-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.admin-app .ws-rank-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #EFECE3;
+    font-size: 12.5px;
+}
+
+.admin-app .ws-rank-item:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+}
+
+.admin-app .ws-rank-name {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    min-width: 0;
+}
+
+.admin-app .ws-rank-idx {
+    font-weight: 800;
+    color: var(--ws-maroon, #8C1D18);
+}
+
+.admin-app .ws-rank-text {
+    font-weight: 700;
+    color: var(--ws-ink, #1F2421);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-app .ws-rank-val {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--ws-ink, #1F2421);
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   5. TABEL HEADER SOLID HIJAU TUA (#1E5631) — DIPAKAI DI DASHBOARD & CRUD
+   ========================================================================== */
+.admin-app .ws-table-card,
+.admin-app .admin-card {
+    background-color: var(--ws-white, #FFFFFF);
+    border: 1px solid var(--ws-border, #DDD7C9);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.admin-app .admin-card {
+    padding: 18px;
+}
+
+.admin-app .admin-card__head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding-bottom: 12px;
-    margin-bottom: 14px;
-    border-bottom: 1px solid var(--ws-cream-soft);
+    margin-bottom: 12px;
 }
 
-.admin-card__title {
+.admin-app .admin-card__title {
     margin: 0;
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--ws-maroon);
+    font-size: 15.5px;
+    font-weight: 900;
+    color: var(--ws-maroon, #8C1D18);
 }
 
-.table-wrap {
+.admin-app .table-wrap {
     width: 100%;
     overflow-x: auto;
 }
 
-.admin-table {
+.admin-app .ws-table,
+.admin-app .admin-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13.5px;
-    min-width: 600px;
+    font-size: 12.5px;
+    min-width: 560px;
 }
 
-.admin-table th {
+.admin-app .ws-table thead th,
+.admin-app .admin-table thead th {
     text-align: left;
-    padding: 10px 12px;
-    background-color: var(--ws-cream);
-    color: var(--ws-maroon);
+    padding: 11px 16px;
+    background-color: var(--ws-green, #1E5631);
+    color: #FFFFFF;
     font-size: 11.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-    border-bottom: 2px solid var(--ws-border);
+    font-weight: 700;
+    letter-spacing: 0.2px;
 }
 
-.admin-table td {
-    padding: 11px 12px;
-    border-bottom: 1px solid var(--ws-cream-soft);
+.admin-app .ws-table tbody td,
+.admin-app .admin-table tbody td {
+    padding: 11px 16px;
+    border-bottom: 1px solid #EFECE3;
     vertical-align: middle;
+    color: var(--ws-ink, #1F2421);
 }
 
-.admin-table tr:last-child td {
+.admin-app .ws-table tbody tr:last-child td,
+.admin-app .admin-table tbody tr:last-child td {
     border-bottom: none;
 }
 
-.ws-mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+.admin-app .table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 
-.form-grid {
+.admin-app .ws-mono {
+    font-family: var(--ws-font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+}
+
+/* Badges */
+.admin-app .badge,
+.admin-app .ws-status-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-app .badge--ok,
+.admin-app .ws-status-pill--ok {
+    background-color: var(--ws-sage, #E3EDE5);
+    color: var(--ws-green, #1E5631);
+}
+
+.admin-app .badge--warn {
+    background-color: var(--ws-warn-bg, #FDF6E7);
+    color: var(--ws-warn-ink, #8A5A00);
+}
+
+.admin-app .badge--err {
+    background-color: var(--ws-maroon-soft, #F9EBEB);
+    color: var(--ws-maroon, #8C1D18);
+}
+
+/* ==========================================================================
+   6. MODAL EKSPOR PDF (Frames 2–4 Figma)
+   ========================================================================== */
+.admin-app .ws-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(45, 38, 35, 0.48);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 80;
+}
+
+.admin-app .ws-modal-backdrop[hidden] {
+    display: none;
+}
+
+.admin-app .ws-modal {
+    width: 100%;
+    max-width: 410px;
+    background-color: var(--ws-white, #FFFFFF);
+    border-radius: 16px;
+    padding: 22px 22px 20px;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+}
+
+.admin-app .ws-modal__title {
+    margin: 0 0 4px;
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--ws-maroon, #8C1D18);
+}
+
+.admin-app .ws-modal__sub {
+    margin: 0 0 12px;
+    font-size: 12px;
+    color: var(--ws-muted, #6C726E);
+}
+
+.admin-app .ws-period-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.admin-app .ws-period-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background-color: var(--ws-white, #FFFFFF);
+    border: 1px solid var(--ws-border, #DDD7C9);
+    color: var(--ws-maroon, #8C1D18);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admin-app .ws-period-pill.is-active {
+    background-color: var(--ws-green, #1E5631);
+    border-color: var(--ws-green, #1E5631);
+    color: #FFFFFF;
+}
+
+.admin-app .ws-preview-box {
+    background-color: #FAF3DF;
+    border: 1px solid #E7D9B4;
+    border-radius: 10px;
+    padding: 12px 13px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #5A4B32;
+    margin-bottom: 16px;
+}
+
+.admin-app .ws-modal-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* ==========================================================================
+   7. FORM, ALERT, BUTTONS, MENU GRID & QR GRID (Untuk Batch 2 CRUD)
+   ========================================================================== */
+.admin-app .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
 }
 
 .form-group {
-    margin-bottom: 14px;
+    margin-bottom: 13px;
 }
 
-.form-group--full {
+.admin-app .form-group--full {
     grid-column: 1 / -1;
 }
 
@@ -435,8 +742,8 @@
     display: block;
     font-size: 12.5px;
     font-weight: 700;
+    color: var(--ws-ink, #1F2421);
     margin-bottom: 5px;
-    color: var(--ws-ink);
 }
 
 .form-input,
@@ -445,34 +752,26 @@
     width: 100%;
     padding: 10px 12px;
     border-radius: 10px;
-    background-color: var(--ws-cream);
-    border: 1px solid var(--ws-border);
+    background-color: var(--ws-cream-canvas, #F7F4EC);
+    border: 1px solid var(--ws-border, #DDD7C9);
     font-family: inherit;
     font-size: 13.5px;
-    color: var(--ws-ink);
+    color: var(--ws-ink, #1F2421);
     outline: none;
 }
 
 .form-input:focus,
 .form-select:focus,
 .form-textarea:focus {
-    background-color: var(--ws-white);
-    border-color: var(--ws-green);
-}
-
-.form-error {
-    display: block;
-    margin-top: 4px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--ws-maroon);
+    background-color: var(--ws-white, #FFFFFF);
+    border-color: var(--ws-green, #1E5631);
 }
 
 .alert {
     padding: 11px 14px;
-    border-radius: 11px;
+    border-radius: 10px;
     font-size: 13px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 }
 
 .alert ul {
@@ -481,44 +780,15 @@
 }
 
 .alert--ok {
-    background-color: var(--ws-sage);
-    border: 1px solid var(--ws-sage-border);
-    color: var(--ws-green);
+    background-color: var(--ws-sage, #E3EDE5);
+    border: 1px solid var(--ws-sage-border, #76A382);
+    color: var(--ws-green, #1E5631);
 }
 
 .alert--err {
-    background-color: var(--ws-maroon-soft);
-    border: 1px solid var(--ws-maroon);
-    color: var(--ws-maroon);
-}
-
-.badge {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-size: 11.5px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.badge--ok {
-    background-color: var(--ws-sage);
-    color: var(--ws-green);
-}
-
-.badge--warn {
-    background-color: var(--ws-warn-bg);
-    color: var(--ws-warn-ink);
-}
-
-.badge--err {
-    background-color: var(--ws-maroon-soft);
-    color: var(--ws-maroon);
-}
-
-.badge--neutral {
-    background-color: var(--ws-cream-soft);
-    color: var(--ws-ink);
+    background-color: var(--ws-maroon-soft, #F9EBEB);
+    border: 1px solid var(--ws-maroon, #8C1D18);
+    color: var(--ws-maroon, #8C1D18);
 }
 
 .btn {
@@ -526,20 +796,19 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 10px 15px;
+    padding: 10px 16px;
     border-radius: 10px;
     border: 1px solid transparent;
     font-family: inherit;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
     text-decoration: none;
     cursor: pointer;
-    line-height: 1.2;
 }
 
 .btn--sm {
     padding: 6px 11px;
-    font-size: 12px;
+    font-size: 11.5px;
     border-radius: 8px;
 }
 
@@ -548,82 +817,223 @@
 }
 
 .btn--primary {
-    background-color: var(--ws-green);
-    border-color: var(--ws-green);
+    background-color: var(--ws-green, #1E5631);
     color: #FFFFFF;
 }
 
 .btn--primary:hover {
-    background-color: var(--ws-green-dark);
+    background-color: var(--ws-green-hover, #164225);
 }
 
 .btn--outline {
-    background-color: var(--ws-white);
-    border-color: var(--ws-green);
-    color: var(--ws-green);
-}
-
-.btn--outline:hover {
-    background-color: var(--ws-sage);
+    background-color: var(--ws-white, #FFFFFF);
+    border-color: var(--ws-green, #1E5631);
+    color: var(--ws-green, #1E5631);
 }
 
 .btn--danger {
-    background-color: var(--ws-maroon-soft);
+    background-color: var(--ws-maroon-soft, #F9EBEB);
     border-color: #E5B8B5;
-    color: var(--ws-maroon);
+    color: var(--ws-maroon, #8C1D18);
 }
 
-.btn--danger:hover {
-    background-color: var(--ws-maroon);
-    color: #FFFFFF;
+.admin-app .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
 }
 
-.btn--ghost {
-    background-color: var(--ws-cream-soft);
-    border-color: var(--ws-border);
-    color: var(--ws-ink);
-}
-
-.table-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+.admin-app .qr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
 }
 
 /* ==========================================================================
-   4. RESPONSIVE TABLET & HP
+   8. HALAMAN LOGIN & STANDBY (.auth-page)
    ========================================================================== */
-@media (max-width: 900px) {
-    .admin-shell {
+body.auth-page {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.auth-page .ws-auth-topbar {
+    background-color: var(--ws-white, #FFFFFF);
+    border-bottom: 1px solid var(--ws-border, #DDD7C9);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.auth-page .ws-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.auth-page .ws-brand__badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--ws-maroon, #8C1D18);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-page .ws-brand__text {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ws-maroon, #8C1D18);
+}
+
+.auth-page .ws-auth-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ws-green, #1E5631);
+    padding: 5px 11px;
+    border-radius: 999px;
+    background-color: var(--ws-sage, #E3EDE5);
+}
+
+.auth-page .ws-auth-body {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 26px 20px 32px;
+    text-align: center;
+}
+
+.auth-page .ws-auth-emblem {
+    margin: 0 auto 14px;
+    display: flex;
+    justify-content: center;
+}
+
+.auth-page .ws-auth-title {
+    margin: 0 0 6px;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--ws-green, #1E5631);
+}
+
+.auth-page .ws-auth-subtitle {
+    margin: 0 auto 20px;
+    max-width: 320px;
+    font-size: 13.5px;
+    color: var(--ws-muted, #6C726E);
+}
+
+.auth-page .ws-auth-card {
+    background-color: var(--ws-white, #FFFFFF);
+    border: 1px solid var(--ws-border, #DDD7C9);
+    border-radius: 16px;
+    padding: 20px 18px;
+    text-align: left;
+}
+
+.auth-page .form-input {
+    background-color: var(--ws-white, #FFFFFF);
+    font-weight: 600;
+}
+
+.auth-page .ws-auth-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--ws-muted, #6C726E);
+    margin: 2px 0 16px;
+    cursor: pointer;
+}
+
+.auth-page .ws-auth-footer {
+    background-color: #EBF2EC;
+    border-top: 1px solid var(--ws-border, #DDD7C9);
+    padding: 14px 20px;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ws-muted, #6C726E);
+}
+
+/* ==========================================================================
+   9. RESPONSIVE TABLET / HP & CETAK
+   ========================================================================== */
+@media (max-width: 1060px) {
+    .admin-app .ws-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-app .ws-mid-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 860px) {
+    .admin-app .ws-shell {
         grid-template-columns: 1fr;
     }
 
-    .admin-sidebar {
+    .admin-app .ws-sidebar {
         position: fixed;
         left: 0;
         top: 0;
-        width: 260px;
+        width: 240px;
         transform: translateX(-100%);
         transition: transform 0.2s ease;
     }
 
-    .admin-sidebar.is-open {
+    .admin-app .ws-sidebar.is-open {
         transform: translateX(0);
     }
 
-    .admin-backdrop.is-open {
+    .admin-app .ws-backdrop.is-open {
         display: block;
     }
 
-    .admin-menu-toggle {
+    .admin-app .ws-menu-toggle {
         display: inline-flex;
     }
 
-    .admin-content {
-        padding: 16px 14px 32px;
+    .admin-app .ws-main {
+        padding: 16px 14px 36px;
     }
 
-    .form-grid {
+    .admin-app .form-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-app .ws-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    body.admin-app {
+        background-color: #FFFFFF;
+    }
+
+    .admin-app .ws-sidebar,
+    .admin-app .ws-topbar__actions,
+    .admin-app .ws-toast,
+    .admin-app .ws-modal-backdrop,
+    .admin-app .no-print {
+        display: none !important;
+    }
+
+    .admin-app .ws-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-app .ws-main {
+        padding: 0;
     }
 }

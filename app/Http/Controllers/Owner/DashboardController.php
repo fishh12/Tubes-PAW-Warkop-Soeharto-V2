@@ -23,6 +23,10 @@ class DashboardController extends Controller
             'menu_habis' => Menu::where('aktif', true)->where('tersedia', false)->count(),
         ];
 
+        $kategoriStats = KategoriMenu::withCount('menu')
+            ->orderBy('urutan')
+            ->get();
+
         $cabangList = Cabang::withCount(['meja', 'users'])
             ->orderBy('nama_cabang')
             ->get();
@@ -30,9 +34,9 @@ class DashboardController extends Controller
         $menuTerbaru = Menu::with('kategori')
             ->where('aktif', true)
             ->latest('id')
-            ->take(6)
+            ->take(4)
             ->get();
 
-        return view('owner.dashboard', compact('stats', 'cabangList', 'menuTerbaru'));
+        return view('owner.dashboard', compact('stats', 'kategoriStats', 'cabangList', 'menuTerbaru'));
     }
 }

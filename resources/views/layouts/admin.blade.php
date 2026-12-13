@@ -3,80 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Panel Owner') | Warkop Soeharto</title>
-    @if (\Illuminate\Support\Facades\View::exists('partials.design-head'))
-        @include('partials.design-head')
-    @endif
+    <title>@yield('title', 'Dashboard Owner') | Warkop Soeharto</title>
+    @include('partials.design-head')
     <link rel="stylesheet" href="{{ asset('css/master-admin.css') }}">
 </head>
 <body class="admin-app">
-    <div class="admin-shell">
-        <div id="admin-backdrop" class="admin-backdrop"></div>
+    <div class="ws-shell">
+        <div id="ws-backdrop" class="ws-backdrop"></div>
 
-        <aside id="admin-sidebar" class="admin-sidebar" aria-label="Navigasi Panel Owner">
-            <div class="admin-sidebar__brand">
-                <span class="admin-sidebar__logo">W</span>
-                <div>
-                    <div class="admin-sidebar__name">Warkop Soeharto</div>
-                    <div class="admin-sidebar__tag">Panel Owner &amp; Master</div>
-                </div>
-            </div>
+        <aside id="ws-sidebar" class="ws-sidebar" aria-label="Navigasi Panel Owner">
+            <a href="{{ route('owner.dashboard') }}" class="ws-sidebar__brand">
+                <span class="ws-brand-badge">W</span>
+                <span class="ws-brand-name">Warkop Soeharto</span>
+            </a>
 
-            <div class="admin-nav-label">Menu Utama</div>
-            <nav class="admin-nav">
-                <a href="{{ route('owner.dashboard') }}" @class(['admin-nav__link', 'is-active' => request()->routeIs('owner.dashboard')])>
-                    Dashboard Owner
+            <nav class="ws-sidebar__nav">
+                <a href="{{ route('owner.dashboard') }}" @class(['ws-sidebar__link', 'is-active' => request()->routeIs('owner.dashboard')])>
+                    Dashboard &amp; laporan
                 </a>
 
+                @if (\Illuminate\Support\Facades\Route::has('owner.menu.index'))
+                    <a href="{{ route('owner.menu.index') }}" @class(['ws-sidebar__link', 'is-active' => request()->routeIs('owner.menu.*') || request()->routeIs('owner.kategori.*')])>
+                        Kelola menu
+                    </a>
+                @endif
+
                 @if (\Illuminate\Support\Facades\Route::has('owner.cabang.index'))
-                    <a href="{{ route('owner.cabang.index') }}" @class(['admin-nav__link', 'is-active' => request()->routeIs('owner.cabang.*')])>
+                    <a href="{{ route('owner.cabang.index') }}" @class(['ws-sidebar__link', 'is-active' => request()->routeIs('owner.cabang.*')])>
                         Cabang
                     </a>
                 @endif
 
-                @if (\Illuminate\Support\Facades\Route::has('owner.users.index'))
-                    <a href="{{ route('owner.users.index') }}" @class(['admin-nav__link', 'is-active' => request()->routeIs('owner.users.*')])>
-                        Users Staff
-                    </a>
-                @endif
-
                 @if (\Illuminate\Support\Facades\Route::has('owner.meja.index'))
-                    <a href="{{ route('owner.meja.index') }}" @class(['admin-nav__link', 'is-active' => request()->routeIs('owner.meja.*')])>
+                    <a href="{{ route('owner.meja.index') }}" @class(['ws-sidebar__link', 'is-active' => request()->routeIs('owner.meja.*')])>
                         Meja &amp; QR
                     </a>
                 @endif
 
-                @if (\Illuminate\Support\Facades\Route::has('owner.kategori.index'))
-                    <a href="{{ route('owner.kategori.index') }}" @class(['admin-nav__link', 'is-active' => request()->routeIs('owner.kategori.*')])>
-                        Kategori Menu
-                    </a>
-                @endif
-
-                @if (\Illuminate\Support\Facades\Route::has('owner.menu.index'))
-                    <a href="{{ route('owner.menu.index') }}" @class(['admin-nav__link', 'is-active' => request()->routeIs('owner.menu.*')])>
-                        Daftar Menu
+                @if (\Illuminate\Support\Facades\Route::has('owner.users.index'))
+                    <a href="{{ route('owner.users.index') }}" @class(['ws-sidebar__link', 'is-active' => request()->routeIs('owner.users.*')])>
+                        Akun staff
                     </a>
                 @endif
             </nav>
 
-            <div class="admin-sidebar__footer">
-                <div class="admin-user-box">
-                    <div class="admin-user-box__name">{{ auth()->user()->nama }}</div>
-                    <div class="admin-user-box__role">{{ str_replace('_', ' ', auth()->user()->role) }}</div>
+            <div class="ws-sidebar__footer">
+                <div class="ws-profile-card">
+                    <span class="ws-profile-avatar">
+                        {{ strtoupper(mb_substr(auth()->user()->nama ?? 'O', 0, 1)) }}
+                    </span>
+                    <div class="ws-profile-meta">
+                        <div class="ws-profile-name">{{ auth()->user()->nama }}</div>
+                        <div class="ws-profile-role">{{ str_replace('_', ' ', auth()->user()->role) }}</div>
+                    </div>
                 </div>
+
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="admin-logout-btn">Keluar</button>
+                    <button type="submit" class="ws-logout-btn">Keluar</button>
                 </form>
             </div>
         </aside>
 
-        <main class="admin-content">
-            <header class="admin-topbar">
-                <div class="admin-topbar__left">
-                    <button type="button" id="btn-sidebar-toggle" class="admin-menu-toggle" aria-label="Buka menu">&#9776;</button>
+        <main class="ws-main">
+            @if (session('success'))
+                <div id="ws-toast" class="ws-toast" role="status">
+                    <span>{{ session('success') }}</span>
+                    <button type="button" class="ws-toast__close" onclick="this.parentElement.remove()" aria-label="Tutup">&times;</button>
+                </div>
+            @endif
+
+            <header class="ws-topbar">
+                <div class="ws-topbar__left">
+                    <button type="button" id="ws-menu-toggle" class="ws-menu-toggle" aria-label="Buka menu">&#9776;</button>
                     <div>
-                        <h1 class="admin-title">@yield('page_title', 'Dashboard Owner')</h1>
+                        <h1 class="admin-title">@yield('page_title', 'Dashboard & laporan')</h1>
                         @hasSection('page_subtitle')
                             <p class="admin-subtitle">@yield('page_subtitle')</p>
                         @endif
@@ -84,15 +85,11 @@
                 </div>
 
                 @hasSection('topbar_actions')
-                    <div class="admin-topbar__actions">
+                    <div class="ws-topbar__actions">
                         @yield('topbar_actions')
                     </div>
                 @endif
             </header>
-
-            @if (session('success'))
-                <div class="alert alert--ok" role="status">{{ session('success') }}</div>
-            @endif
 
             @if ($errors->any())
                 <div class="alert alert--err" role="alert">
@@ -110,23 +107,19 @@
     </div>
 
     <script>
-        const sidebar = document.getElementById('admin-sidebar');
-        const backdrop = document.getElementById('admin-backdrop');
-        const toggleBtn = document.getElementById('btn-sidebar-toggle');
+        const sidebar = document.getElementById('ws-sidebar');
+        const backdrop = document.getElementById('ws-backdrop');
+        const toggleBtn = document.getElementById('ws-menu-toggle');
 
-        function closeSidebar() {
-            sidebar.classList.remove('is-open');
-            backdrop.classList.remove('is-open');
-        }
-
-        if (toggleBtn) {
+        if (toggleBtn && sidebar && backdrop) {
             toggleBtn.addEventListener('click', () => {
                 sidebar.classList.toggle('is-open');
                 backdrop.classList.toggle('is-open');
             });
-        }
-        if (backdrop) {
-            backdrop.addEventListener('click', closeSidebar);
+            backdrop.addEventListener('click', () => {
+                sidebar.classList.remove('is-open');
+                backdrop.classList.remove('is-open');
+            });
         }
     </script>
     @stack('scripts')
