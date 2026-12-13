@@ -1,0 +1,629 @@
+/* ==========================================================================
+   WARKOP SOEHARTO — MODUL 1: LOGIN, OWNER DASHBOARD & MASTER ADMIN
+   Kanvas #F7F4EC | Kartu #FFFFFF | Marun #8C1D18 | Hijau #1E5631
+   ========================================================================== */
+
+:root {
+    --ws-cream: #F7F4EC;
+    --ws-cream-soft: #EFECE3;
+    --ws-white: #FFFFFF;
+    --ws-maroon: #8C1D18;
+    --ws-maroon-dark: #6E1612;
+    --ws-maroon-soft: #F9EBEB;
+    --ws-green: #1E5631;
+    --ws-green-dark: #164225;
+    --ws-sage: #E3EDE5;
+    --ws-sage-border: #76A382;
+    --ws-warn-bg: #FDF6E7;
+    --ws-warn-border: #D4B475;
+    --ws-warn-ink: #8A5A00;
+    --ws-ink: #1F2421;
+    --ws-muted: #6C726E;
+    --ws-border: #DDD7C9;
+}
+
+.admin-app,
+.auth-page {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--ws-cream);
+    color: var(--ws-ink);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+}
+
+.admin-app *,
+.admin-app *::before,
+.admin-app *::after,
+.auth-page *,
+.auth-page *::before,
+.auth-page *::after {
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   1. HALAMAN LOGIN & STANDBY (.auth-page)
+   ========================================================================== */
+.auth-page {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--ws-white);
+    border: 1px solid var(--ws-border);
+    border-top: 5px solid var(--ws-maroon);
+    border-radius: 18px;
+    padding: 28px 24px;
+}
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.auth-brand__mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--ws-maroon);
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.auth-brand__title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--ws-maroon);
+    line-height: 1.15;
+}
+
+.auth-brand__sub {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--ws-muted);
+}
+
+.auth-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ws-muted);
+    margin: 2px 0 16px;
+    cursor: pointer;
+}
+
+.auth-foot {
+    margin: 16px 0 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ws-muted);
+}
+
+/* ==========================================================================
+   2. SHELL DASHBOARD & SIDEBAR (.admin-app)
+   ========================================================================== */
+.admin-shell {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+}
+
+.admin-sidebar {
+    background-color: var(--ws-maroon);
+    color: #FFFFFF;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow-y: auto;
+    z-index: 40;
+}
+
+.admin-sidebar__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 16px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.admin-sidebar__logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--ws-cream);
+    color: var(--ws-maroon);
+    font-weight: 900;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.admin-sidebar__name {
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.15;
+}
+
+.admin-sidebar__tag {
+    font-size: 11px;
+    color: #F1DCD9;
+}
+
+.admin-nav-label {
+    margin: 12px 10px 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: #F7F4EC;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+}
+
+.admin-nav__link:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.admin-nav__link.is-active {
+    background-color: var(--ws-cream);
+    color: var(--ws-maroon);
+    font-weight: 800;
+}
+
+.admin-sidebar__footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.admin-user-box {
+    margin-bottom: 10px;
+}
+
+.admin-user-box__name {
+    font-size: 13.5px;
+    font-weight: 800;
+}
+
+.admin-user-box__role {
+    font-size: 11.5px;
+    color: #F1DCD9;
+    text-transform: capitalize;
+}
+
+.admin-logout-btn {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admin-logout-btn:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.admin-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(31, 36, 33, 0.45);
+    z-index: 35;
+}
+
+.admin-content {
+    min-width: 0;
+    padding: 22px 26px 40px;
+}
+
+.admin-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--ws-border);
+}
+
+.admin-topbar__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-menu-toggle {
+    display: none;
+    padding: 7px 11px;
+    border-radius: 10px;
+    background-color: var(--ws-white);
+    border: 1px solid var(--ws-border);
+    color: var(--ws-maroon);
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.admin-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--ws-maroon);
+    line-height: 1.15;
+}
+
+.admin-subtitle {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: var(--ws-muted);
+}
+
+.admin-topbar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* ==========================================================================
+   3. KARTU STATISTIK, TABEL, FORM, BADGE & TOMBOL
+   ========================================================================== */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background-color: var(--ws-white);
+    border: 1px solid var(--ws-border);
+    border-left: 4px solid var(--ws-green);
+    border-radius: 14px;
+    padding: 16px 18px;
+}
+
+.stat-card--maroon {
+    border-left-color: var(--ws-maroon);
+}
+
+.stat-card__label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ws-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.stat-card__val {
+    margin-top: 6px;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--ws-ink);
+    line-height: 1.1;
+}
+
+.stat-card__meta {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--ws-green);
+    font-weight: 600;
+}
+
+.admin-card {
+    background-color: var(--ws-white);
+    border: 1px solid var(--ws-border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+}
+
+.admin-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--ws-cream-soft);
+}
+
+.admin-card__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ws-maroon);
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 600px;
+}
+
+.admin-table th {
+    text-align: left;
+    padding: 10px 12px;
+    background-color: var(--ws-cream);
+    color: var(--ws-maroon);
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border-bottom: 2px solid var(--ws-border);
+}
+
+.admin-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--ws-cream-soft);
+    vertical-align: middle;
+}
+
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
+
+.ws-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group--full {
+    grid-column: 1 / -1;
+}
+
+.form-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--ws-ink);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background-color: var(--ws-cream);
+    border: 1px solid var(--ws-border);
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--ws-ink);
+    outline: none;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    background-color: var(--ws-white);
+    border-color: var(--ws-green);
+}
+
+.form-error {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ws-maroon);
+}
+
+.alert {
+    padding: 11px 14px;
+    border-radius: 11px;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.alert ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+}
+
+.alert--ok {
+    background-color: var(--ws-sage);
+    border: 1px solid var(--ws-sage-border);
+    color: var(--ws-green);
+}
+
+.alert--err {
+    background-color: var(--ws-maroon-soft);
+    border: 1px solid var(--ws-maroon);
+    color: var(--ws-maroon);
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge--ok {
+    background-color: var(--ws-sage);
+    color: var(--ws-green);
+}
+
+.badge--warn {
+    background-color: var(--ws-warn-bg);
+    color: var(--ws-warn-ink);
+}
+
+.badge--err {
+    background-color: var(--ws-maroon-soft);
+    color: var(--ws-maroon);
+}
+
+.badge--neutral {
+    background-color: var(--ws-cream-soft);
+    color: var(--ws-ink);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    line-height: 1.2;
+}
+
+.btn--sm {
+    padding: 6px 11px;
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+.btn--full {
+    width: 100%;
+}
+
+.btn--primary {
+    background-color: var(--ws-green);
+    border-color: var(--ws-green);
+    color: #FFFFFF;
+}
+
+.btn--primary:hover {
+    background-color: var(--ws-green-dark);
+}
+
+.btn--outline {
+    background-color: var(--ws-white);
+    border-color: var(--ws-green);
+    color: var(--ws-green);
+}
+
+.btn--outline:hover {
+    background-color: var(--ws-sage);
+}
+
+.btn--danger {
+    background-color: var(--ws-maroon-soft);
+    border-color: #E5B8B5;
+    color: var(--ws-maroon);
+}
+
+.btn--danger:hover {
+    background-color: var(--ws-maroon);
+    color: #FFFFFF;
+}
+
+.btn--ghost {
+    background-color: var(--ws-cream-soft);
+    border-color: var(--ws-border);
+    color: var(--ws-ink);
+}
+
+.table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* ==========================================================================
+   4. RESPONSIVE TABLET & HP
+   ========================================================================== */
+@media (max-width: 900px) {
+    .admin-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 260px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+    }
+
+    .admin-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .admin-backdrop.is-open {
+        display: block;
+    }
+
+    .admin-menu-toggle {
+        display: inline-flex;
+    }
+
+    .admin-content {
+        padding: 16px 14px 32px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
