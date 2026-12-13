@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Owner\MejaController;
 use App\Http\Controllers\Owner\UserController;
 use App\Http\Controllers\Owner\CabangController;
 use App\Http\Controllers\AuthController;
@@ -29,4 +30,6 @@ Route::prefix('owner')
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::resource('cabang', CabangController::class)->except(['show']);
         Route::resource('users', UserController::class)->except(['show']);
+        Route::get('meja/cetak-qr', [MejaController::class, 'printQr'])->name('meja.print-qr');
+        Route::resource('meja', MejaController::class)->except(['show']);
     });
