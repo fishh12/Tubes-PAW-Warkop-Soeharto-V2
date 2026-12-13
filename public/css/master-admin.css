@@ -1036,4 +1036,208 @@ body.auth-page {
     .admin-app .ws-main {
         padding: 0;
     }
+
+    /* ==========================================================================
+   10. KOMPONEN BATCH 2: FILTER, TAB, KARTU MENU & KARTU QR
+   ========================================================================== */
+.admin-app .form-error {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ws-maroon, #8C1D18);
+}
+
+.admin-app .ws-check-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ws-ink, #1F2421);
+    cursor: pointer;
+}
+
+.admin-app .ws-tab-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.admin-app .ws-tab-strip .ws-period-pill {
+    text-decoration: none;
+}
+
+.admin-app .ws-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.admin-app .ws-filter-bar .form-input,
+.admin-app .ws-filter-bar .form-select {
+    width: auto;
+    min-width: 190px;
+    background-color: var(--ws-white, #FFFFFF);
+}
+
+.admin-app .menu-card {
+    background-color: var(--ws-white, #FFFFFF);
+    border: 1px solid var(--ws-border, #DDD7C9);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-app .menu-card__media {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: var(--ws-cream-soft, #EFECE3);
+    overflow: hidden;
+}
+
+.admin-app .menu-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.admin-app .menu-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ws-muted, #6C726E);
+}
+
+.admin-app .menu-card__body {
+    padding: 13px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.admin-app .menu-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.admin-app .menu-card__title {
+    margin: 2px 0 0;
+    font-size: 14.5px;
+    font-weight: 900;
+    color: var(--ws-maroon, #8C1D18);
+    line-height: 1.25;
+}
+
+.admin-app .menu-card__desc {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ws-muted, #6C726E);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.admin-app .menu-card__price {
+    margin-top: auto;
+    padding-top: 4px;
+    font-family: var(--ws-font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+    font-size: 14.5px;
+    font-weight: 900;
+    color: var(--ws-green, #1E5631);
+}
+
+.admin-app .menu-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 6px;
+}
+
+.admin-app .ws-preview-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.admin-app .ws-img-preview {
+    width: 180px;
+    height: 135px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--ws-border, #DDD7C9);
+}
+
+.admin-app .qr-card {
+    background-color: var(--ws-white, #FFFFFF);
+    border: 1.5px solid var(--ws-maroon, #8C1D18);
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+    break-inside: avoid;
+}
+
+.admin-app .qr-card__branch {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--ws-green, #1E5631);
+    margin-bottom: 8px;
+}
+
+.admin-app .qr-card__img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin: 0 auto 6px;
+    display: block;
+}
+
+.admin-app .qr-card__fallback {
+    padding: 20px 8px;
+    font-size: 11px;
+    color: var(--ws-muted, #6C726E);
+    background-color: var(--ws-cream-canvas, #F7F4EC);
+    border-radius: 8px;
+    margin-bottom: 6px;
+}
+
+.admin-app .qr-card__table {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--ws-maroon, #8C1D18);
+}
+
+.admin-app .qr-card__area {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ws-green, #1E5631);
+    margin-bottom: 3px;
+}
+
+.admin-app .qr-card__code {
+    font-family: var(--ws-font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+    font-size: 10.5px;
+    color: var(--ws-muted, #6C726E);
+    word-break: break-all;
+}
+
+@media (max-width: 600px) {
+    .admin-app .ws-filter-bar .form-input,
+    .admin-app .ws-filter-bar .form-select {
+        width: 100%;
+    }
+}
 }
